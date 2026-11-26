@@ -3,6 +3,9 @@
   "bundle": {
     "resources": {
       "infoplist": "./"
+    },
+    "macOS": {
+      "signingIdentity": "-"
     }
   }
 }
