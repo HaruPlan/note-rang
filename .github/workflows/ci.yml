@@ -7,7 +7,7 @@ on:
 
 jobs:
   frontend:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -21,7 +21,7 @@ jobs:
       - run: npm run test
 
   e2e:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [macos-14, windows-latest]
+        platform: [macos-latest, windows-latest]
     runs-on: ${{ matrix.platform }}
     defaults:
       run:
@@ -56,7 +56,7 @@ jobs:
           # 고치는 동안 매 실행이 의존성 ~300개(C 암호 라이브러리 둘 포함)를 처음부터
           # 다시 컴파일하게 된다. 캐시되는 건 의존성 산출물이라 실패해도 유효하다.
           cache-on-failure: true
-      - if: matrix.platform == 'macos-14'
+      - if: runner.os == 'macOS'
         run: cargo fmt --check
       # `--all-targets`라 테스트 코드까지 **컴파일**된다 — Windows 잡의 목적(플랫폼 분기가
       # 깨졌는지)은 여기서 다 달성된다. 실행은 아래에서 따로 한다.
@@ -70,10 +70,10 @@ jobs:
       # + `/MANIFEST:EMBED`), 그건 **배포되는 앱**의 매니페스트를 건드리는 일이다. CI에서
       # 테스트를 한 번 더 돌리자고 바꿀 값이 아니다. 테스트 내용은 OS 독립적인 로직
       # (vault IO·파싱·라우팅)이라 macOS 실행으로 충분하다.
-      - if: matrix.platform == 'macos-14'
+      - if: runner.os == 'macOS'
         run: cargo test
       - name: cargo-machete (unused deps)
-        if: matrix.platform == 'macos-14'
+        if: runner.os == 'macOS'
         run: |
           cargo install cargo-machete --locked
           cargo machete

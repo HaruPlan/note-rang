@@ -142,7 +142,7 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - platform: macos-14
+          - platform: macos-latest
             rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
             # 유니버설로 낸다 — 단일 아키텍처 빌드는 반대편 Mac에서 실행 자체가 안 된다.
             args: '--target universal-apple-darwin --config {"bundle":{"createUpdaterArtifacts":true}}'
@@ -178,7 +178,7 @@ jobs:
 
       # 릴리스는 되돌리기 어렵다(설치본이 곧바로 사용자에게 나간다). 프론트 게이트를 한 번 더
       # 돌린다 — OS와 무관한 검사라 한쪽에서만 돌리면 충분하다(e2e는 CI가 main에서 담당).
-      - if: matrix.platform == 'macos-14'
+      - if: runner.os == 'macOS'
         run: npm run check
 
       # 가드: 공개키가 비었거나 형식이 아니면, 업데이트를 영영 검증하지 못하는 앱이 나간다.
